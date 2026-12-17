@@ -37,7 +37,8 @@ class GroupChatServiceProvider extends PackageServiceProvider
                     ->publishMigrations()
                     ->askToRunMigrations()
                     ->askToStarRepoOnGitHub('eddysstudio/group-chat');
-            });
+            })->hasViews()
+            ->hasAssets();
 
         $configFileName = $package->shortName();
 
@@ -108,7 +109,7 @@ class GroupChatServiceProvider extends PackageServiceProvider
     {
         return [
             // AlpineComponent::make('group-chat', __DIR__ . '/../resources/dist/components/group-chat.js'),
-            // Css::make('group-chat-styles', __DIR__ . '/../resources/dist/group-chat.css'),
+            Css::make('group-chat-styles', __DIR__ . '/../resources/dist/group-chat.css'),
             // Js::make('group-chat-scripts', __DIR__ . '/../resources/dist/group-chat.js'),
             Js::make('group-chat-scripts', __DIR__ . '/../resources/js/axios.min.js'),
         ];

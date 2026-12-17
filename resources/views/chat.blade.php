@@ -1,3 +1,9 @@
+@php
+    $cssFile = 'vendor/group-chat/group-chat.css';
+    //$cssFile =  'vendor/group-chat/main.css';
+    $cssPath = public_path($cssFile);
+    $version = file_exists($cssPath) ? filemtime($cssPath) : 1;
+@endphp
 <!DOCTYPE html>
 <html>
 <head>
@@ -5,7 +11,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge"/>  
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link href="{{ asset('vendor/group-chat/main.css').'?'.time() }}"  rel="stylesheet"/>
+    <link href="{{ asset($cssFile) }}?v={{ $version }}"  rel="stylesheet"/>
     <script defer src="{{ asset('vendor/group-chat/alpine.min.js') }}"></script>
     <script src="{{ asset('vendor/group-chat/axios.min.js') }}"></script>
 </head>
