@@ -60,7 +60,7 @@
 
                 async getStatuses() {
                     try {
-                        response = await fetch('/ourchat/statuses', {
+                        response = await fetch('/{{ $url }}/statuses', {
                             headers: {
                                 'Accept': 'application/json',
                             },
@@ -84,7 +84,7 @@
                     try {
                         lparam = '';
                         if(last>0) lparam = '?after='+last;
-                        response = await fetch('/ourchat/messages'+lparam, {
+                        response = await fetch('/{{ $url }}/messages'+lparam, {
                             headers: {
                                 'Accept': 'application/json',
                             },
@@ -119,7 +119,7 @@
                     this.sending = true;
 
                     try {
-                        const response = await fetch('/ourchat/messages', {
+                        const response = await fetch('/{{ $url }}/messages', {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',

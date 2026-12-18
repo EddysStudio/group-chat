@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Str;
 use EddysStudio\GroupChat\Models\GchatMessage;
 use EddysStudio\GroupChat\Models\GchatUser;
+use EddysStudio\GroupChat\Support\GroupChatSettingsStore;
 
 class GChatController extends Controller
 {
@@ -20,9 +21,12 @@ class GChatController extends Controller
         $this->hash_salt = config('app.key');
     }
     
-    public function index()
+    public function index(Request $request)
     {
-        return view('group-chat::chat');
+        if(!$this->storeLasttime($request)) abort_unless((bool) GroupChatSettingsStore::get('anonimus'), 404);
+        return view('group-chat::chat',[
+            'url' => GroupChatSettingsStore::get('url'),
+        ]);
     }
 
     protected function resolveUser(Request $request): GchatUser
