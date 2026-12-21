@@ -1,7 +1,10 @@
 # Group chat for Laravel width Filament 
 
-This package is an anonymous group chat for your website. Multiple users who know the chat URL (by default, `yoursite.com/ourchat`) can exchange messages on the chat page. The site administrator can view these users and their messages via the Filament admin panel, where an "Our chat" group will appear in the sidebar. 
+This package is an anonymous group chat for your website. Multiple users who know the chat URL (by default, `yoursite.com/ourchat`) can exchange messages on the chat page. The site administrator can view these users and their messages via the Filament admin panel (the "Our Chat" section in the sidebar).
+
 Both users and their messages are stored in the database. It is assumed that the users and the administrator are known to one another; a cookie is stored on the user's device to identify them, and the administrator can assign a name to the user within the database.
+
+On the Settings page, an administrator can disable access for Anonymous users (those who dont have an identifier cookie) and also set a different path to the chat page.
 
 ## Requirements
 
@@ -30,7 +33,7 @@ Add the following to the `require` section of your project's `composer.json`:
 "require":
     {
 
-        "eddysstudio/group-chat": "^0.9"
+        "eddysstudio/group-chat": "^1.0"
     }
 ```
 
